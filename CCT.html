@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus Learning: Derivatives and their applications</title>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; scroll-behavior: smooth; }
+        body { color: #333; line-height: 1.6; }
+        .hero { 
+            height: 100vh; 
+            background-image: url('IMG_3591.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            color: white; 
+            text-align: center; 
+            position: relative; 
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 0;
+        }
+        .hero-content { z-index: 1; }
+        .hero h1 { font-size: 36px; margin-bottom: 15px; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        .hero p { font-size: 18px; opacity: 0.9; }
+        nav { position: sticky; top: 0; background: #1a4b8c; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+        .nav-container a { color: white; padding: 15px 12px; text-decoration: none; font-weight: 500; transition: background 0.3s; }
+        .nav-container a:hover { background: #2c6cb3; }
+        section { max-width: 1200px; margin: 50px auto; padding: 0 20px; }
+        .section-title { font-size: 28px; color: #1a4b8c; margin-bottom: 30px; padding-bottom: 10px; border-bottom: 3px solid #e74c3c; }
+        .card { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); border: 1px solid #eee; }
+        .card h3 { color: #1a4b8c; margin-bottom: 15px; font-size: 20px; }
+        .formula { font-size: 18px; color: #c92c2c; margin: 15px 0; padding: 10px; background: #f8f9fa; border-radius: 8px; text-align: center; }
+        .example, .assignment, .quiz-item, .test-question { background: #f8f9fa; padding: 15px; margin: 10px 0; border-left: 4px solid #1a4b8c; border-radius: 6px; }
+        .answer { background: #e8f5e9; padding: 10px; margin-top: 10px; border-radius: 6px; border-left: 4px solid #2e7d32; }
+        .quiz-grid, .test-grid { display: grid; gap: 20px; margin-top: 20px; }
+        .mcq-list { list-style-type: upper-alpha; padding-left: 25px; }
+    </style>
+</head>
+<body>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Calculus Learning: Derivatives and their applications</h1>
+            <p>Created by Ruan Yangya</p>
+        </div>
+    </section>
+    <nav>
+        <div class="nav-container">
+            <a href="#home">Home</a>
+            <a href="#chapter-notes">Chapter Notes</a>
+            <a href="#videos">Videos</a>
+            <a href="#assignments">Assignments</a>
+            <a href="#solutions">Assignment Solutions</a>
+            <a href="#summary">Summary Notes</a>
+            <a href="#quiz">Quizzes</a>
+            <a href="#test">Final Test</a>
+        </div>
+    </nav>
+    <section id="chapter-notes">
+        <h2 class="section-title">Chapter Notes</h2>
+        <div class="card">
+            <h3>2.1 First Principles & Differentiability</h3>
+            <p>The derivative of a function \(f(x)\) at a point \(a\) is defined as:</p>
+            <div class="formula">\[f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}\]</div>
+            <p>The derivative represents the slope of the tangent line to the function at that point, or the instantaneous rate of change.</p>
+            <p><strong>When a function is NOT differentiable:</strong></p>
+            <ul>
+                <li>At points of discontinuity</li>
+                <li>At vertical tangents (infinite slope)</li>
+                <li>At corners or cusps (sharp turns, e.g., \(f(x)=|x|\) at \(x=0\))</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>2.2 Derivatives of Polynomials & Basic Rules</h3>
+            <p><strong>Power Rule:</strong> \(\frac{d}{dx}(x^n)=nx^{n-1}\)</p>
+            <p><strong>Constant Rule:</strong> \(\frac{d}{dx}(k)=0\) where \(k\) is a constant</p>
+            <p><strong>Constant Multiple Rule:</strong> \(\frac{d}{dx}(k\cdot f(x))=k\cdot f'(x)\)</p>
+            <p><strong>Sum/Difference Rule:</strong> \(\frac{d}{dx}(f(x)\pm g(x))=f'(x)\pm g'(x)\)</p>
+            <div class="example">Example: \(f(x)=7x^3-4x^2+2x-5\) → \(f'(x)=21x^2-8x+2\)</div>
+        </div>
+        <div class="card">
+            <h3>2.3 Product Rule</h3>
+            <p>For two differentiable functions \(u(x)\) and \(v(x)\):</p>
+            <div class="formula">\[(uv)'=u'v+uv'\]</div>
+            <div class="example">Example: \(h(x)=(x^2-3x)(x^5+2)\)<br>Let \(u=x^2-3x\), \(v=x^5+2\)<br>\(u'=2x-3\), \(v'=5x^4\)<br>\(h'(x)=(2x-3)(x^5+2)+(x^2-3x)(5x^4)\)</div>
+        </div>
+        <div class="card">
+            <h3>2.4 Quotient Rule</h3>
+            <p>For two differentiable functions \(u(x)\) and \(v(x)\) where \(v(x)\neq 0\):</p>
+            <div class="formula">\[\left(\frac{u}{v}\right)'=\frac{u'v-uv'}{v^2}\]</div>
+            <div class="example">Example: \(h(x)=\frac{3x-4}{x^2+5}\)<br>Let \(u=3x-4\), \(v=x^2+5\)<br>\(u'=3\), \(v'=2x\)<br>\(h'(x)=\frac{3(x^2+5)-(3x-4)(2x)}{(x^2+5)^2}\)</div>
+        </div>
+        <div class="card">
+            <h3>2.5 Chain Rule (Composite Functions)</h3>
+            <p>For composite functions \(y=f(g(x))\):</p>
+            <div class="formula">\[\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}\quad\text{where }u=g(x)\]</div>
+            <div class="example">Example: \(f(x)=(3x-5)^4\)<br>Let \(u=3x-5\), \(y=u^4\)<br>\(\frac{dy}{du}=4u^3\), \(\frac{du}{dx}=3\)<br>\(\frac{dy}{dx}=4(3x-5)^3\cdot 3=12(3x-5)^3\)</div>
+        </div>
+    </section>
+    <section id="videos">
+        <h2 class="section-title">Videos</h2>
+        <div class="card" style="text-align:center;">
+            <h3>Calculus Video Tutorial</h3>
+            <br>
+            <!-- 这里我给你做了替代：先放文字，你之后上传视频到百度网盘/YouTube后，把链接替换进去即可 -->
+            <p>Your calculus video will be embedded here. Please upload your video to an online platform (e.g. YouTube, Baidu Netdisk) and paste the link here.</p>
+        </div>
+    </section>
+    <section id="assignments">
+        <h2 class="section-title">Assignments</h2>
+        <div class="card">
+            <h3>Assignment 2.1: First Principles</h3>
+            <div class="assignment">
+                <p>1. Use first principles to find the derivative of \(f(x)=x^2+3x\).</p>
+                <p>2. Determine if \(f(x)=|x-2|\) is differentiable at \(x=2\). Explain your answer.</p>
+            </div>
+        </div>
+        <div class="card">
+            <h3>Assignment 2.2: Polynomial Derivatives</h3>
+            <div class="assignment">
+                <p>1. Differentiate: \(y=4x^5-3x^3+7x-1\)</p>
+                <p>2. Find the derivative of \(f(x)=\sqrt{x}+\frac{1}{x^2}\) (hint: rewrite using exponents first).</p>
+            </div>
+        </div>
+        <div class="card">
+            <h3>Assignment 2.3: Product Rule</h3>
+            <div class="assignment">
+                <p>1. Use the product rule to differentiate \(f(x)=(x+2)(3x^2-4)\).</p>
+                <p>2. Find \(y'\) for \(y=x^3(2x+5)^2\).</p>
+            </div>
+        </div>
+        <div class="card">
+            <h3>Assignment 2.4: Quotient Rule</h3>
+            <div class="assignment">
+                <p>1. Differentiate using the quotient rule: \(y=\frac{2x+1}{x-3}\).</p>
+                <p>2. Find \(f'(x)\) for \(f(x)=\frac{x^2-5}{x^2+1}\).</p>
+            </div>
+        </div>
+        <div class="card">
+            <h3>Assignment 2.5: Chain Rule</h3>
+            <div class="assignment">
+                <p>1. Differentiate \(y=(x^2+1)^5\) using the chain rule.</p>
+                <p>2. Find \(f'(x)\) for \(f(x)=\sqrt{4x-3}\).</p>
+            </div>
+        </div>
+    </section>
+    <section id="solutions">
+        <h2 class="section-title">Assignment Solutions</h2>
+        <div class="card">
+            <h3>Solutions 2.1</h3>
+            <div class="answer">
+                <p>1. \(f'(x)=\lim_{h\to 0}\frac{[(x+h)^2+3(x+h)]-(x^2+3x)}{h}\)</p>
+                <p>\(=\lim_{h\to 0}\frac{2xh+h^2+3h}{h}=\lim_{h\to 0}(2x+h+3)=2x+3\)</p>
+                <p>2. Not differentiable at \(x=2\). The left-hand derivative is -1, right-hand derivative is 1, they are not equal.</p>
+            </div>
+        </div>
+        <div class="card">
+            <h3>Solutions 2.2</h3>
+            <div class="answer">
+                <p>1. \(y'=20x^4-9x^2+7\)</p>
+                <p>2. \(f(x)=x^{1/2}+x^{-2}\) → \(f'(x)=\frac{1}{2}x^{-1/2}-2x^{-3}=\frac{1}{2\sqrt{x}}-\frac{2}{x^3}\)</p>
+            </div>
+        </div>
+        <div class="card">
+            <h3>Solutions 2.3</h3>
+            <div class="answer">
+                <p>1. \(f'(x)=(1)(3x^2-4)+(x+2)(6x)=3x^2-4+6x^2+12x=9x^2+12x-4\)</p>
+                <p>2. \(y'=3x^2(2x+5)^2+x^3\cdot2(2x+5)\cdot2=3x^2(2x+5)^2+4x^3(2x+5)\)</p>
+            </div>
+        </div>
+        <div class="card">
+            <h3>Solutions 2.4</h3>
+            <div class="answer">
+                <p>1. \(y'=\frac{2(x-3)-(2x+1)(1)}{(x-3)^2}=\frac{2x-6-2x-1}{(x-3)^2}=\frac{-7}{(x-3)^2}\)</p>
+                <p>2. \(f'(x)=\frac{2x(x^2+1)-(x^2-5)(2x)}{(x^2+1)^2}=\frac{2x^3+2x-2x^3+10x}{(x^2+1)^2}=\frac{12x}{(x^2+1)^2}\)</p>
+            </div>
+        </div>
+        <div class="card">
+            <h3>Solutions 2.5</h3>
+            <div class="answer">
+                <p>1. Let \(u=x^2+1\), \(y=u^5\). \(y'=5u^4\cdot 2x=10x(x^2+1)^4\)</p>
+                <p>2. \(f(x)=(4x-3)^{1/2}\). \(f'(x)=\frac{1}{2}(4x-3)^{-1/2}\cdot4=\frac{2}{\sqrt{4x-3}}\)</p>
+            </div>
+        </div>
+    </section>
+    <section id="summary">
+        <h2 class="section-title">Summary Notes</h2>
+        <div class="card">
+            <h3>Key Derivative Rules Cheat Sheet</h3>
+            <ul>
+                <li><strong>Definition:</strong> \(f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}\)</li>
+                <li><strong>Power Rule:</strong> \(\frac{d}{dx}(x^n)=nx^{n-1}\)</li>
+                <li><strong>Product Rule:</strong> \((uv)'=u'v+uv'\)</li>
+                <li><strong>Quotient Rule:</strong> \((\frac{u}{v})'=\frac{u'v-uv'}{v^2}\)</li>
+                <li><strong>Chain Rule:</strong> \(\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}\)</li>
+            </ul>
+            <p><strong>When to use which rule:</strong></p>
+            <ul>
+                <li>Polynomials: Use power rule directly</li>
+                <li>Products of functions: Use product rule</li>
+                <li>Fractions of functions: Use quotient rule</li>
+                <li>Functions "inside" other functions: Use chain rule</li>
+            </ul>
+        </div>
+    </section>
+    <section id="quiz">
+        <h2 class="section-title">Quizzes</h2>
+        <div class="quiz-grid">
+            <div class="card">
+                <h3>Quiz 1</h3>
+                <div class="quiz-item"><p><strong>Knowledge:</strong> State the power rule for derivatives.</p></div>
+                <div class="quiz-item"><p><strong>Application:</strong> Differentiate \(f(x)=(x^2+3x)(2x-5)\).</p></div>
+                <div class="quiz-item"><p><strong>Thinking:</strong> Explain why \(f(x)=|x|\) is not differentiable at \(x=0\).</p></div>
+                <div class="quiz-item"><p><strong>Communication:</strong> Describe the relationship between the derivative and the slope of a tangent line.</p></div>
+                <div class="answer">
+                    <h4>Answers:</h4>
+                    <p>Knowledge: \(\frac{d}{dx}(x^n)=nx^{n-1}\)</p>
+                    <p>Application: \(f'(x)=(2x+3)(2x-5)+(x^2+3x)(2)=4x^2-4x-15+2x^2+6x=6x^2+2x-15\)</p>
+                    <p>Thinking: At \(x=0\), the left-hand derivative is -1 and the right-hand derivative is 1. Since they are not equal, the derivative does not exist at \(x=0\).</p>
+                    <p>Communication: The derivative \(f'(a)\) gives the slope of the tangent line to the graph of \(f(x)\) at the point \(x=a\). It also represents the instantaneous rate of change of the function at that point.</p>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Quiz 2</h3>
+                <div class="quiz-item"><p><strong>Knowledge:</strong> Write the formula for the chain rule.</p></div>
+                <div class="quiz-item"><p><strong>Application:</strong> Differentiate \(y=\frac{3x-1}{x+2}\).</p></div>
+                <div class="quiz-item"><p><strong>Thinking:</strong> For what values of \(x\) is \(f(x)=\sqrt{x}\) differentiable? Explain.</p></div>
+                <div class="quiz-item"><p><strong>Communication:</strong> Explain how the quotient rule relates to the product rule.</p></div>
+                <div class="answer">
+                    <h4>Answers:</h4>
+                    <p>Knowledge: \(\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}\) where \(u\) is the inner function.</p>
+                    <p>Application: \(y'=\frac{3(x+2)-(3x-1)(1)}{(x+2)^2}=\frac{3x+6-3x+1}{(x+2)^2}=\frac{7}{(x+2)^2}\)</p>
+                    <p>Thinking: \(f(x)=\sqrt{x}\) is differentiable for \(x>0\). At \(x=0\), the derivative is undefined (vertical tangent), and the function is not defined for \(x<0\).</p>
+                    <p>Communication: The quotient rule is actually a special case of the product rule. \(\frac{u}{v}=u\cdot v^{-1}\), so applying the product rule gives \(u'v^{-1}+u(-1)v^{-2}v'=\frac{u'v-uv'}{v^2}\), which is the quotient rule.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="test">
+        <h2 class="section-title">Final Test</h2>
+        <div class="card">
+            <h3>Multiple Choice (10 Questions)</h3>
+            <ol class="mcq-list">
+                <li>What is the derivative of \(f(x)=5\)?<br>A) 5 B) 1 C) 0 D) Undefined</li>
+                <li>Find \(f'(x)\) if \(f(x)=x^4\):<br>A) \(x^3\) B) \(4x^3\) C) \(4x^4\) D) \(\frac{1}{5}x^5\)</li>
+                <li>Which rule do you use for \(f(x)=(x+1)(x-2)\)?<br>A) Power Rule B) Quotient Rule C) Product Rule D) Chain Rule</li>
+                <li>The derivative of \(y=\frac{1}{x}\) is:<br>A) \(\frac{1}{x^2}\) B) \(-\frac{1}{x^2}\) C) \(\ln|x|\) D) \(x\)</li>
+                <li>For \(f(x)=(2x+3)^5\), the derivative is found using:<br>A) Product Rule B) Quotient Rule C) Chain Rule D) Power Rule only</li>
+                <li>What is the derivative of \(y=\sqrt{x}\)?<br>A) \(2\sqrt{x}\) B) \(\frac{1}{2\sqrt{x}}\) C) \(\sqrt{x}\) D) \(\frac{1}{2}x\)</li>
+                <li>When is a function NOT differentiable?<br>A) At corners B) At discontinuities C) At vertical tangents D) All of the above</li>
+                <li>Find \(y'\) for \(y=\frac{x}{x+1}\):<br>A) \(\frac{1}{(x+1)^2}\) B) \(\frac{1}{x+1}\) C) \(\frac{2x+1}{(x+1)^2}\) D) \(\frac{-1}{(x+1)^2}\)</li>
+                <li>Which notation represents the derivative of \(y\) with respect to \(x\)?<br>A) \(y\) B) \(f(x)\) C) \(\frac{dy}{dx}\) D) \(\int y\,dx\)</li>
+                <li>The instantaneous rate of change is represented by:<br>A) The slope of the secant line B) The derivative C) The average rate of change D) The y-intercept</li>
+            </ol>
+        </div>
+        <div class="card">
+            <h3>Short Answer Questions</h3>
+            <div class="test-question"><p><strong>Knowledge:</strong> List four basic derivative rules.</p></div>
+            <div class="test-question"><p><strong>Application:</strong> Differentiate \(f(x)=(x^2-1)^3(2x+1)\).</p></div>
+            <div class="test-question"><p><strong>Thinking:</strong> Use first principles to find the derivative of \(f(x)=3x^2\).</p></div>
+            <div class="test-question"><p><strong>Communication:</strong> Explain how the chain rule is used to differentiate composite functions. Use an example to illustrate.</p></div>
+        </div>
+        <div class="card">
+            <h3>Final Test Answers</h3>
+            <div class="answer">
+                <h4>Multiple Choice Answers:</h4>
+                <p>1-C, 2-B, 3-C, 4-B, 5-C, 6-B, 7-D, 8-A, 9-C, 10-B</p>
+                <h4>Short Answer Answers:</h4>
+                <p><strong>Knowledge:</strong> Power rule, constant rule, sum/difference rule, product rule, quotient rule, chain rule (any four)</p>
+                <p><strong>Application:</strong> Use product rule + chain rule:<br>\(f'(x)=3(x^2-1)^2(2x)(2x+1)+(x^2-1)^3(2)\)<br>\(=6x(2x+1)(x^2-1)^2+2(x^2-1)^3\)</p>
+                <p><strong>Thinking:</strong> \(f'(x)=\lim_{h\to 0}\frac{3(x+h)^2-3x^2}{h}=\lim_{h\to 0}\frac{3x^2+6xh+3h^2-3x^2}{h}=\lim_{h\to 0}(6x+3h)=6x\)</p>
+                <p><strong>Communication:</strong> The chain rule is used when a function is composed of an "outer" function and an "inner" function. You differentiate the outer function, then multiply by the derivative of the inner function. Example: \(y=(2x+1)^3\). Outer function \(u^3\) has derivative \(3u^2\), inner function \(2x+1\) has derivative 2. So \(y'=3(2x+1)^2\cdot2=6(2x+1)^2\).</p>
+            </div>
+        </div>
+    </section>
+    <script>
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
